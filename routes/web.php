@@ -5,6 +5,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AkunController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoogleAuthController;
+use App\Http\Controllers\SuratController; 
+use App\Http\Controllers\PengaduanController; 
 
 Route::get('/', function () {
     return view('welcome');
@@ -34,6 +36,12 @@ Route::prefix('admin')->name('admin.')
     ->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
+
+        Route::get('/surat', [SuratController::class, 'index'])
+            ->name('surat.index');
+
+        Route::get('/pengaduan', [PengaduanController::class, 'index'])
+            ->name('pengaduan.index');
     });
 
 Route::get('/akun', [AkunController::class, 'index'])
